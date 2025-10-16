@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word scramble</title>
+  <link rel="stylesheet" href="css/word_scramble.css">
+  <script defer src="js/word_scramble.js"></script>
+</head>
+
+<body>
+  <div id="scramble_container">
+    <div class="header_and_logo">
+      <h1>Word scramble</h1>
+      <img src="img/logo.svg" class="logo" alt="holmesglen logo">
+    </div>
+
+    <div class="instructions">
+      <p>Unscramble the letters to form the correct word to the question below.</p>
+    </div>
+    <div class="clue_and_answer">
+      <div class="question">
+        <p>
+        </p>
+      </div>
+      <div class="letters" id="scrambledWord"></div>
+    </div>
+    <div class="feedback_and_buttons">
+      <button id="submit_button" onclick="checkWord()">Submit</button>
+      <div id="message" style="display: none;"></div>
+      <button id="showAnswer_button" style="display: none;" onclick="showAnswer()">Show answer</button>
+      <button id="next_button" onclick="goToNextWord()">Next</button>
+    </div>
+  </div>
+</body>
+
+</html>

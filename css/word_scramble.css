@@ -1,0 +1,298 @@
+@import url("https://fonts.googleapis.com/css?family=Annie+Use+Your+Telescope|Libre+Baskerville");
+
+@font-face {
+  font-family: 'Aptos';
+  src: url('../fonts/Aptos.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Aptos-Bold';
+  src: url('../fonts/Aptos-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Arial;
+  font-family: 'Aptos', sans-serif;
+}
+
+body {
+  margin: 0;
+  background-image: url("../img/BG-TeachingandLearning.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 100vh;
+}
+
+#answer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 568px;
+  margin: 20px auto;
+}
+
+.header_and_logo {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.logo {
+  height: 85px;
+}
+
+#scramble_container {
+  display: flex;
+  flex-direction: column;
+  margin: 1em;
+  padding: 4em;
+  padding-top: 0;
+  padding-left: 5em;
+  padding-right: 5em;
+  max-width: 1200px;
+  width: 100%;
+  margin-top: 0px;
+}
+
+.letters {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding: 2rem;
+  border: 3px solid #B1B3B6;
+  border-radius: 10px;
+  max-width: 837px;
+  width: fit-content;
+  height: 190px;
+  justify-content: center;
+  box-shadow: 4px 4px 10px #B1B3B6;
+}
+
+.letter {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 6vw;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: #862275;
+  color: #FFF;
+  cursor: grab;
+  text-align: center;
+  user-select: none;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+  font-size: 4.2em;
+  font-family: 'Aptos-Bold';
+  margin: 0.1em;
+  width: 170px;
+}
+
+.letter:focus {
+  outline: 2px solid black;
+  cursor: grabbing;
+}
+
+.letter.locked {
+  background-color: #e6ffe6;
+  color: #2a7b2e;
+  cursor: default;
+  pointer-events: none;
+}
+
+button {
+  margin-top: 1.3rem;
+  padding: 10px 20px;
+  font-size: 1.4rem;
+  border: none;
+  border-radius: 10px;
+  color: #FFF;
+  cursor: pointer;
+}
+
+.clue_and_answer,
+.instructions {
+  max-width: 1200px;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: left;
+}
+
+.instructions p{
+  margin-top: 0px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.instructions p span, .question p span{
+  font-family: 'Aptos-Bold';
+}
+
+.clue_and_answer p {
+  margin-top: 0px;
+}
+
+.clue_and_answer {
+  width: 100%;
+}
+
+.question {
+  max-width: 837px;
+  width: 100%;
+  background-color: #EFD8EC;
+  border: 3px solid #862275;
+  border-radius: 10px;
+  padding: 1em;
+  margin-bottom: 2em;
+  margin-top: 1.5em;
+  min-height: 75px;
+  height: fit-content;
+}
+
+.feedback_and_buttons {
+  max-width: 837px; /*MW*/
+  width: 100%;
+  display: flex;
+  justify-content: space-between; /*MW*/
+}
+
+#submit_button, #next_button, #showAnswer_button {
+  background-color: #862275;
+  font-family: 'Aptos';
+  font-weight: bold;
+}
+
+button#next_button:disabled {
+  background-color: light-dark(rgba(239, 239, 239, 0.3), rgba(19, 1, 1, 0.3));
+  color: light-dark(rgba(16, 16, 16, 0.3), rgba(255, 255, 255, 0.3));
+  border-color: light-dark(rgba(118, 118, 118, 0.3), rgba(195, 195, 195, 0.3));
+  cursor: default;
+}
+
+#message {
+  min-width: 400px;
+  width: fit-content;
+  color: #862275;
+  margin: 1.3rem 0 0;
+  padding: 10px 20px;
+  font-size: 1.4rem;
+  border: none;
+  border-radius: 10px;
+  background-color: #EFD8EC;
+  font-family: 'Aptos-Bold';
+}
+
+p {
+  font-size: 1.4rem;
+}
+
+#scrambledWord {
+  background-color: white;
+}
+
+.fade-in {
+  animation: fadeInAnim 1.5s ease-in-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes fadeInAnim {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+@media only screen and (max-width: 999px) {
+  .letters, .question, .header_and_logo, .instructions,.feedback_and_buttons{
+    max-width: 550px;
+  }
+
+  #scramble_container {
+    padding: 0 1em 1em;
+    align-items: flex-start;
+  }
+
+  .letter{
+    font-size: 2em;
+  }
+
+  .letters{
+    padding: 1em;
+    height: 112px;
+  }
+
+  #message {
+    min-width: unset;
+  }
+
+  .feedback_and_buttons {
+    flex-wrap: wrap;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  h1 {
+    font-size: 1.5em;
+  }
+
+  .letters, .question, .header_and_logo, .instructions, .feedback_and_buttons{
+    max-width: 350px;
+  }
+
+  .logo {
+    height: unset;
+    width: 83px;
+  }
+
+  #scramble_container{
+    padding-top: 0px;
+  }
+
+  .letters{
+    height: 72px;
+    padding: 0.5em;
+    border-radius: 5px;
+  }
+
+  .letter{
+    font-size: 1.5em;
+  }
+
+  p, button, #message {
+    font-size: 0.9em;
+  }
+
+  .header_and_logo {
+    width: 422px;
+  }
+
+  #next_button{
+    left: 0px;
+    width: 90px;
+  }
+
+  .question{
+    margin-top: 1em;
+    margin-bottom: 1em;
+  }
+  .instructions p{
+    margin-bottom: 0px;
+  }
+}
+
+@media only screen and (max-width: 432px) {
+  .header_and_logo {
+    width: 367px;
+  }
+
+}
